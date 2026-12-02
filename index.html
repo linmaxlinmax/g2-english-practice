@@ -172,7 +172,7 @@ input.ans.bad{border-bottom-color:var(--bad);background:var(--bad-soft)}
         <button class="btn" id="print">列印考卷（附答案卷）</button>
       </div>
       <div id="warn" style="color:var(--bad);font-weight:700;font-size:14px"></div>
-      <div class="meta">卷號 <span id="seedLbl"></span> · <a href="#" id="newSeed">換一份</a>　｜　平板作答時建議關掉自動修正；有 🔊 的題目會念出來。</div>
+      <div class="meta">卷號 #<input id="seedIn" type="number" inputmode="numeric" min="1000" max="9999" aria-label="卷號" style="width:76px;font:inherit;font-weight:700;padding:2px 6px;border:1px solid var(--line);border-radius:6px"> · <a href="#" id="newSeed">隨機換一份</a>　｜　平板作答時建議關掉自動修正；有 🔊 的題目會念出來。</div>
     </div>
 
     <div class="card" style="font-size:14px;color:var(--muted)">
@@ -527,7 +527,11 @@ const SECS=[
 
 /* ═══════════════ 狀態與流程 ═══════════════ */
 let state={seed:0,secs:[],qs:[],done:false,t0:0};
-function newSeed(){state.seed=1000+Math.floor(Math.random()*9000);['#seedLbl','#seedLbl2','#seedLbl3'].forEach(s=>$(s).textContent='#'+state.seed)}
+function setSeed(n){state.seed=n;$('#seedIn').value=n;['#seedLbl2','#seedLbl3'].forEach(s=>$(s).textContent='#'+n);
+  try{const u=new URL(location.href);u.searchParams.set('seed',n);history.replaceState(null,'',u)}catch(e){}}
+function newSeed(){setSeed(1000+Math.floor(Math.random()*9000))}
+function readSeed(){const v=parseInt($('#seedIn').value,10);if(v>=1000&&v<=9999){setSeed(v);return true}
+  $('#warn').textContent='卷號請輸入 1000 到 9999 之間的數字。';return false}
 function build(){
   rnd=mulberry32(state.seed);QID=0;
   const qs=[];
@@ -618,6 +622,7 @@ setInterval(()=>{if($('#test').classList.contains('hide')||state.done)return;con
 /* 按鈕 */
 function chosen(){return [...document.querySelectorAll('#pick input:checked')].map(i=>i.value)}
 function startTest(){
+  if(!readSeed())return;$('#warn').textContent='';
   state.secs=chosen();if(!state.secs.length){alertBox();return}
   build();render();state.done=false;state.t0=Date.now();
   $('#home').classList.add('hide');$('#test').classList.remove('hide');$('#result').classList.add('hide');
@@ -638,7 +643,7 @@ $('#redo').onclick=()=>{render(state.wrong);state.qs.forEach(q=>{if(!state.wrong
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say)});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input.ans')){e.preventDefault();
   const all=[...document.querySelectorAll('input.ans')];const k=all.indexOf(e.target);if(all[k+1])all[k+1].focus();else e.target.blur()}});
-newSeed();
+{const q=parseInt(new URLSearchParams(location.search).get('seed'),10);if(q>=1000&&q<=9999)setSeed(q);else newSeed()}
 if(location.hash.startsWith('#test')){const m=location.hash.split('=')[1];
   if(m) document.querySelectorAll('#pick input').forEach(i=>i.checked=m.split(',').includes(i.value));startTest()}
 </script>
