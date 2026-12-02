@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>二年級英文模擬考</title>
+<style>
+:root{
+  --bg:#F5F1E8; --card:#FFFFFF; --ink:#1E2328; --muted:#5E6A74; --faint:#8C969E; --line:#DDD5C5;
+  --accent:#2E7D4F; --accent-soft:#E2F1E7; --blue:#2B60B5; --blue-soft:#E3EBFA;
+  --bad:#B4432B; --bad-soft:#FBE5DE; --gold:#B7791F; --gold-soft:#FBF0DA;
+  --shadow:0 1px 2px rgba(30,35,40,.06),0 6px 18px -10px rgba(30,35,40,.25);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:920px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 16px calc(80px + env(safe-area-inset-bottom))}
+.en{font-family:"Chalkboard SE","Comic Sans MS","Trebuchet MS",system-ui,sans-serif}
+h1{margin:0 0 4px;font-size:26px;line-height:1.25}
+.sub{margin:0;color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:18px}
+.stack{display:flex;flex-direction:column;gap:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:inherit;cursor:pointer}
+.btn{padding:11px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:15px}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.08);color:#fff}
+.btn:focus-visible,.say:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-block;padding:7px 13px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--muted)}
+.chip input:checked+span{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.chip input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+.meta{font-size:13px;color:var(--faint)}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(245,241,232,.94);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);margin:0 -16px 16px;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:18px}
+.timer.over{color:var(--bad)}
+
+/* sections */
+.sec{margin-top:26px}
+.sec>h2{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 10px;font-size:21px;
+  padding-bottom:6px;border-bottom:3px solid var(--ink)}
+.sec>h2 span{font-size:14px;color:var(--muted);font-weight:700}
+.part{margin:18px 0 6px}
+.part h3{margin:0;font-size:17px}
+.zh-ins{margin:2px 0 10px;color:var(--muted);font-size:13.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.list{display:flex;flex-direction:column;gap:12px}
+.q{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 12px 12px 44px}
+.qn{position:absolute;left:10px;top:12px;font-weight:800;font-size:15px;line-height:1.1;text-align:center;width:26px}
+.qn small{display:block;font-size:10px;color:var(--faint);font-weight:600}
+.qb{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.grid .qb{align-items:center;text-align:center}
+.pic{display:inline-grid;place-items:center;width:var(--s,64px);height:var(--s,64px);font-size:calc(var(--s,64px)*.8);line-height:1}
+.pic svg{width:100%;height:100%;overflow:visible}
+.pic.txt{font-size:calc(var(--s,64px)*.34);font-weight:800;border:2px solid var(--ink);border-radius:10px;width:auto;min-width:var(--s,64px);padding:0 6px;white-space:nowrap}
+.zh{font-size:12.5px;color:var(--faint)}
+.pattern{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:19px;letter-spacing:.06em;font-weight:700}
+.tiles{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+.tile{display:inline-grid;place-items:center;width:30px;height:34px;border-radius:7px;background:var(--gold-soft);border:1px solid #E4C48A;font-weight:800;font-size:18px}
+.bignum{font-size:38px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.qtext{font-size:17px;font-weight:700}
+.sent{font-size:17px;line-height:2.1}
+input.ans{font:inherit;font-size:18px;padding:5px 9px;border:0;border-bottom:2px solid var(--ink);background:#FBFAF6;border-radius:6px 6px 0 0;
+  width:150px;max-width:100%;color:var(--ink);font-family:"Chalkboard SE","Comic Sans MS",system-ui,sans-serif}
+input.ans.wide{width:100%;min-width:240px}
+input.ans:focus{outline:none;border-bottom-color:var(--blue);background:var(--blue-soft)}
+input.ans.ok{border-bottom-color:var(--accent);background:var(--accent-soft)}
+input.ans.bad{border-bottom-color:var(--bad);background:var(--bad-soft)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt span{display:inline-block;padding:7px 14px;border-radius:10px;border:1.5px solid var(--line);font-size:16px;font-weight:600;background:#FBFAF6}
+.opt input:checked+span{border-color:var(--blue);background:var(--blue-soft);color:var(--blue)}
+.opt input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+.opt.ok span{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.opt.bad span{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.q.has-say{padding-right:54px}
+.say{position:absolute;right:10px;top:10px;border:1px solid var(--line);background:var(--blue-soft);color:var(--blue);border-radius:9px;padding:4px 10px;font-weight:700;font-size:14px}
+.fb{font-size:13.5px;margin-top:6px;font-weight:700}
+.fb.ok{color:var(--accent)} .fb.bad{color:var(--bad)}
+
+/* scene */
+.scene{position:relative;width:280px;height:168px;max-width:100%;background:linear-gradient(#FBFAF6 0 88%,#EDE6D6 88%);border-radius:10px;border:1px solid var(--line);overflow:hidden}
+.scene .it{position:absolute}
+
+/* family tree */
+.tree{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
+.gen{display:flex;gap:28px;justify-content:center;flex-wrap:wrap}
+.couple{display:flex;gap:6px;align-items:center;padding:6px 10px;border:1.5px dashed var(--line);border-radius:12px}
+.fam{display:flex;flex-direction:column;align-items:center;min-width:58px}
+.fam .pic{--s:40px}
+.fam b{font-size:14px} .fam i{font-style:normal;font-size:11px;color:var(--accent);font-weight:700}
+.heart{color:#D9534F;font-size:13px}
+.branch{display:flex;flex-direction:column;align-items:center;gap:4px}
+.down{width:2px;height:14px;background:var(--line)}
+.kids{display:flex;gap:6px;padding:6px 10px;border:1.5px solid var(--line);border-radius:12px}
+.toprule{width:70%;max-width:420px;height:14px;border:2px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0}
+
+/* reading */
+.passage{background:#FFFDF4;border:2px solid #D9C99A;border-radius:12px;padding:14px 16px;font-size:18px;line-height:1.75;margin-bottom:12px}
+.passage h4{margin:0 0 4px;text-align:center;font-size:19px}
+.passage .src{font-size:12px;color:var(--faint);text-align:center;margin-top:6px;font-family:system-ui}
+
+/* word bank */
+.bank{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;border:2px dashed var(--gold);border-radius:12px;background:var(--gold-soft);margin-bottom:12px}
+.bank span{padding:3px 10px;background:#fff;border-radius:8px;border:1px solid #E4C48A;font-weight:700}
+
+/* results */
+.score{font-size:46px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:var(--accent)}
+.sc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-top:10px}
+.sc{border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.sc b{font-size:20px;font-variant-numeric:tabular-nums}
+.wrong{margin:10px 0 0;padding-left:20px}
+.wrong li{margin:4px 0}
+.hide{display:none!important}
+.print-only{display:none}
+
+@media print{
+  @page{size:A4;margin:11mm}
+  body{background:#fff;font-size:13px}
+  .wrap{padding:0;max-width:none}
+  .noprint,.bar,.say,.fb{display:none!important}
+  .print-only{display:block}
+  .card,.q,.tree,.scene{box-shadow:none}
+  .q{break-inside:avoid;padding:8px 8px 8px 36px}
+  .grid{grid-template-columns:repeat(4,1fr);gap:8px}
+  .sec{break-before:auto}
+  .sec>h2{font-size:17px}
+  input.ans{background:none;border-radius:0;width:130px}
+  input.ans.wide{min-width:0}
+  .opt span{padding:3px 10px;background:none}
+  .key{break-before:page}
+  .passage{break-inside:avoid}
+  .tree,.part h3{break-inside:avoid;break-after:avoid}
+  .pattern{font-size:15px;white-space:nowrap}
+}
+.key h2{font-size:20px;margin:0 0 8px}
+.key ol{columns:2;column-gap:28px;padding-left:22px;margin:0}
+.key li{break-inside:avoid;margin:2px 0;font-size:13px}
+.key .script{margin-top:12px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 首頁 -->
+  <div id="home" class="stack">
+    <header>
+      <h1>二年級英文模擬考</h1>
+      <p class="sub">照 12/10 抽測範圍出題，每次題目隨機不同。正式考試 40 分鐘、100 分。</p>
+    </header>
+
+    <div class="card stack">
+      <div>
+        <div style="font-weight:700;margin-bottom:6px">要考哪些部分？</div>
+        <div class="chips" id="pick">
+          <label class="chip"><input type="checkbox" value="gk" checked><span>Go Kiwi 2A · 40 分</span></label>
+          <label class="chip"><input type="checkbox" value="ph" checked><span>Phonics · 25 分</span></label>
+          <label class="chip"><input type="checkbox" value="rd" checked><span>Reading · 25 分</span></label>
+          <label class="chip"><input type="checkbox" value="kp" checked><span>Kiwipedia · 10 分</span></label>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="start">開始作答</button>
+        <button class="btn" id="print">列印考卷（附答案卷）</button>
+      </div>
+      <div id="warn" style="color:var(--bad);font-weight:700;font-size:14px"></div>
+      <div class="meta">卷號 <span id="seedLbl"></span> · <a href="#" id="newSeed">換一份</a>　｜　平板作答時建議關掉自動修正；有 🔊 的題目會念出來。</div>
+    </div>
+
+    <div class="card" style="font-size:14px;color:var(--muted)">
+      <b style="color:var(--ink)">考試範圍</b><br>
+      Go Kiwi 2A Unit 1–2（家人、數字 11–20 / 30–100、家用品、遊具、Where 問答與介係詞、He / She / It / They）<br>
+      Phonics Book 1 Unit 10–12（長母音 a、e、i）<br>
+      180 Days of Reading Unit 1 Week 1–2（目前收錄 2 篇）<br>
+      Kiwipedia Food Chapter 1–4（聽句子，從 word bank 選字寫上）
+    </div>
+  </div>
+
+  <!-- 考卷 -->
+  <div id="test" class="hide">
+    <div class="bar noprint">
+      <button class="btn" id="home2" style="padding:7px 12px">← 首頁</button>
+      <span class="meta">卷號 <span id="seedLbl2"></span></span>
+      <span class="timer" id="timer">40:00</span>
+    </div>
+    <div class="print-only" style="margin-bottom:8px">
+      <b style="font-size:18px">Grade 2 English Practice Test</b>　卷號 <span id="seedLbl3"></span><br>
+      Name：____________________　　Date：____________　　Score：______ / <span id="fullLbl">100</span>
+    </div>
+    <div id="result" class="card hide noprint" style="margin-bottom:10px"></div>
+    <div id="paper"></div>
+    <div class="row noprint" style="margin-top:24px" id="actions">
+      <button class="btn primary" id="submit">交卷，對答案</button>
+    </div>
+    <div class="row noprint hide" style="margin-top:24px" id="after">
+      <button class="btn primary" id="again">再考一份新的</button>
+      <button class="btn" id="redo">只重做錯的題目</button>
+      <button class="btn" id="print2">列印這份</button>
+    </div>
+    <div id="key" class="key print-only"></div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════ 小工具 ═══════════════ */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let rnd=Math.random;
+const ri=n=>Math.floor(rnd()*n);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=ri(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(a,n)=>shuffle(a).slice(0,n);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=s=>document.querySelector(s);
+function norm(s){
+  return String(s||'').toLowerCase().replace(/[’‘`]/g,"'")
+    .replace(/\bit's\b/g,'it is').replace(/\bthey're\b/g,'they are').replace(/\bshe's\b/g,'she is').replace(/\bhe's\b/g,'he is')
+    .replace(/[.,!?;:]/g,' ').replace(/-/g,' ').replace(/\s+/g,' ').trim();
+}
+const fmtPts=p=>Number.isInteger(p)?String(p):p.toFixed(1);
+
+/* ═══════════════ 圖示 ═══════════════ */
+const S=i=>`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" stroke="#333" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${i}</svg>`;
+const cal=(m,d)=>S(`<rect x="8" y="10" width="48" height="46" rx="6" fill="#fff"/><path d="M8 16a6 6 0 0 1 6-6h36a6 6 0 0 1 6 6v10H8z" fill="#E15241"/><text x="32" y="23" font-size="10" text-anchor="middle" fill="#fff" stroke="none" font-family="Arial" font-weight="700">${m}</text><text x="32" y="50" font-size="22" text-anchor="middle" fill="#222" stroke="none" font-family="Arial" font-weight="700">${d}</text><path d="M20 5v9M44 5v9"/>`);
+const ICON={
+  lamp:S(`<ellipse cx="22" cy="57" rx="13" ry="3.5" fill="#7F96A8"/><path d="M22 55 L17 34 L34 19" fill="none" stroke-width="3"/><path d="M29 15 L52 9 L55 16 L34 23Z" fill="#6E93C7"/><path d="M40 27l-3 6M47 25l0 7M54 22l3 6" stroke="#E6B800"/>`),
+  pillow:S(`<path d="M9 21Q32 13 55 21Q59 32 55 43Q32 51 9 43Q5 32 9 21Z" fill="#F4ECD6"/><path d="M9 21l5 5M55 21l-5 5M9 43l5-5M55 43l-5-5" fill="none"/>`),
+  slippers:S(`<ellipse cx="22" cy="36" rx="9" ry="19" fill="#A58BD6"/><path d="M13 32Q22 22 31 32V40Q22 35 13 40Z" fill="#7458B5"/><ellipse cx="43" cy="30" rx="9" ry="19" fill="#A58BD6"/><path d="M34 26Q43 16 52 26V34Q43 29 34 34Z" fill="#7458B5"/>`),
+  swing:S(`<path d="M7 60L18 8L29 60M35 60L46 8L57 60M15 10H49" fill="none" stroke="#C0392B" stroke-width="3.5"/><path d="M26 10V40M38 10V40" stroke="#555"/><rect x="22" y="40" width="20" height="4" rx="1" fill="#F1C40F"/>`),
+  seesaw:S(`<path d="M5 41L59 25" stroke="#E2B714" stroke-width="7"/><path d="M14 36v-7M51 28v-7" stroke="#C0392B" stroke-width="3"/><path d="M25 60L32 34L39 60Z" fill="#E67E22"/>`),
+  sandpit:S(`<path d="M7 44L16 30H48L57 44Z" fill="#E9D49C"/><path d="M3 44H61V51H3Z" fill="#5B7FB6"/><circle cx="41" cy="36" r="4" fill="#E74C3C"/><circle cx="23" cy="38" r="2.5" fill="#F1C40F"/>`),
+  monkeybars:S(`<g fill="none" stroke="#E1A400" stroke-width="3"><path d="M9 61V17M17 61V21M47 61V17M55 61V21M9 17H47M17 21H55"/><path d="M9 29h8M9 39h8M9 49h8M47 29h8M47 39h8M47 49h8"/><path d="M15 17l2 4M23 17l2 4M31 17l2 4M39 17l2 4"/></g>`),
+  junglegym:S(`<g fill="none" stroke="#B03A2E" stroke-width="3"><rect x="4" y="45" width="14" height="14"/><rect x="18" y="45" width="14" height="14"/><rect x="32" y="45" width="14" height="14"/><rect x="46" y="45" width="14" height="14"/><rect x="11" y="31" width="14" height="14"/><rect x="25" y="31" width="14" height="14"/><rect x="39" y="31" width="14" height="14"/><rect x="18" y="17" width="14" height="14"/><rect x="32" y="17" width="14" height="14"/></g>`),
+  desk:S(`<rect x="3" y="22" width="58" height="6" rx="1" fill="#B5835A"/><rect x="7" y="28" width="4" height="32" fill="#8B5E3C"/><rect x="53" y="28" width="4" height="32" fill="#8B5E3C"/>`),
+  table:S(`<rect x="5" y="24" width="54" height="6" rx="1" fill="#D9A866"/><rect x="9" y="30" width="4" height="28" fill="#A8743C"/><rect x="51" y="30" width="4" height="28" fill="#A8743C"/>`),
+  box:S(`<path d="M8 30L14 20H50L56 30Z" fill="#A9814C"/><path d="M8 30L2 22M56 30L62 22" stroke="#8A6A3C" stroke-width="3"/><rect x="8" y="30" width="48" height="28" fill="#D6AE73"/>`),
+  gate:S(`<rect x="5" y="12" width="7" height="48" fill="#D4AC0D"/><rect x="52" y="12" width="7" height="48" fill="#D4AC0D"/><path d="M17 22V58M23 19V58M29 17V58M35 17V58M41 19V58M47 22V58M12 26Q32 8 52 26M12 55H52" fill="none" stroke="#444"/>`),
+  rake:S(`<path d="M46 4L22 48" stroke="#A0522D" stroke-width="4"/><path d="M8 44L36 54" stroke="#555" stroke-width="4"/><path d="M10 45l-3 9M17 47l-3 9M24 50l-3 9M31 52l-3 9" stroke="#555" stroke-width="2.5"/>`),
+  cage:S(`<path d="M12 55V30Q32 2 52 30V55" fill="none" stroke="#C9A227" stroke-width="3"/><path d="M21 55V20M29 55V12M35 55V12M43 55V20" stroke="#C9A227"/><rect x="8" y="54" width="48" height="5" rx="2" fill="#C9A227"/><circle cx="32" cy="8" r="3" fill="none" stroke="#C9A227"/>`),
+  tape:S(`<circle cx="30" cy="32" r="22" fill="#F4D03F"/><circle cx="30" cy="32" r="10" fill="#fff"/><path d="M50 40L62 44V52L46 47Z" fill="#F7DC6F"/>`),
+  hoop:S(`<ellipse cx="32" cy="46" rx="27" ry="9" fill="none" stroke="#E74C3C" stroke-width="4"/><path d="M8 42a27 9 0 0 1 22-5" stroke="#3498DB" stroke-width="4" fill="none"/>`),
+  eve:cal('DEC','24'), date:cal('JULY','1'),
+};
+function pic(it,size){
+  const st=size?` style="--s:${size}px"`:'';
+  if(it.svg) return `<span class="pic"${st}>${ICON[it.svg]}</span>`;
+  if(it.txt) return `<span class="pic txt"${st}>${it.txt}</span>`;
+  return `<span class="pic"${st}>${it.e}</span>`;
+}
+
+/* ═══════════════ 題庫資料 ═══════════════ */
+// Go Kiwi 2A：家用品、遊具、Phonics Time 單字
+const GK_HOME=[
+  {w:'plant',e:'🪴',zh:'盆栽'},{w:'mirror',e:'🪞',zh:'鏡子'},{w:'lamp',svg:'lamp',zh:'檯燈'},
+  {w:'guitar',e:'🎸',zh:'吉他'},{w:'slippers',svg:'slippers',zh:'拖鞋'},{w:'pillow',svg:'pillow',zh:'枕頭'},
+  {w:'slide',e:'🛝',zh:'溜滑梯'},{w:'swing',svg:'swing',zh:'鞦韆'},{w:'seesaw',svg:'seesaw',zh:'翹翹板'},
+  {w:'sandpit',svg:'sandpit',zh:'沙坑'},{w:'monkey bars',svg:'monkeybars',zh:'攀爬架'},{w:'jungle gym',svg:'junglegym',zh:'方格攀爬架'},
+];
+const GK_PHON=[
+  {w:'elf',e:'🧝',zh:'小精靈'},{w:'web',e:'🕸️',zh:'蜘蛛網'},{w:'gem',e:'💎',zh:'寶石'},{w:'elephant',e:'🐘',zh:'大象'},
+  {w:'ten',txt:'10',zh:'十'},{w:'red',e:'🖍️',zh:'紅色'},{w:'these',txt:'👉🍎🍎',zh:'這些'},{w:'eve',svg:'eve',zh:'前夕（平安夜）'},
+  {w:'here',e:'📍',zh:'這裡'},{w:'meter',e:'📏',zh:'公尺'},{w:'pan',e:'🍳',zh:'平底鍋'},{w:'ham',e:'🍖',zh:'火腿'},
+  {w:'can',e:'🥫',zh:'罐頭'},{w:'nap',e:'😴',zh:'小睡'},{w:'cake',e:'🎂',zh:'蛋糕'},{w:'bake',e:'🍪',zh:'烤（餅乾）'},
+  {w:'plate',e:'🍽️',zh:'盤子'},{w:'wake',e:'⏰',zh:'醒來'},
+];
+const NUMW={11:'eleven',12:'twelve',13:'thirteen',14:'fourteen',15:'fifteen',16:'sixteen',17:'seventeen',18:'eighteen',19:'nineteen',
+  20:'twenty',30:'thirty',40:'forty',50:'fifty',60:'sixty',70:'seventy',80:'eighty',90:'ninety',100:'one hundred'};
+
+// Kiwi 家族樹（Go Kiwi 2A p.10）
+const FAM=[['Thomas','grandpa','He',['grandfather']],['Lisa','grandma','She',['grandmother']],['Sally','mother','She',['mom']],
+  ['Peter','father','He',['dad']],['Leon','uncle','He',[]],['Alice','aunt','She',[]],['Julia','sister','She',[]],
+  ['Chris','brother','He',[]],['Oliver','cousin','He',[]],['Amy','cousin','She',[]]];
+const FAMP=[['Thomas and Lisa','grandparents'],['Sally and Peter','parents'],['Oliver and Amy','cousins'],['Julia and Chris','siblings']];
+const PEOPLE={Thomas:'👴',Lisa:'👵',Sally:'👩',Peter:'👨',Leon:'🧔',Alice:'👱‍♀️',Kiwi:'🥝',Julia:'👧',Chris:'👦',Oliver:'👶',Amy:'👧'};
+
+// 場景用的物件（rs = 當參考物的大小，os = 當主角的大小）
+const IT={
+  julia:{e:'👧',os:46}, balls:{e:'⚽',n:2,os:30}, ball:{e:'⚽',os:32}, seesaw:{svg:'seesaw',os:72,rs:80},
+  flowers:{e:'🌼',n:2,os:34}, junglegym:{svg:'junglegym',os:84,rs:96}, trees:{e:'🌳',n:2,os:74,rs:74},
+  hoop:{svg:'hoop',os:60}, guitar:{e:'🎸',os:52}, slippers:{svg:'slippers',os:40}, pillows:{svg:'pillow',n:2,os:34},
+  plant:{e:'🪴',os:52}, lamp:{svg:'lamp',os:54}, mirror:{e:'🪞',os:48,rs:66}, cap:{e:'🧢',os:38}, bag:{e:'🎒',os:46},
+  book:{e:'📕',os:34,rs:44}, cat:{e:'🐈',os:40},
+  swing:{svg:'swing',rs:100,onY:.6}, monkeybars:{svg:'monkeybars',rs:104}, slide:{e:'🛝',rs:80},
+  sandpit:{svg:'sandpit',rs:120,inY:.6}, box:{svg:'box',rs:86,inY:.8,clip:.47}, desk:{svg:'desk',rs:110,onY:.34},
+  bed:{e:'🛏️',rs:100,onY:.42}, chair:{e:'🪑',rs:96,onY:.48}, table:{svg:'table',rs:104},
+  computer:{e:'🖥️',rs:58}, schoolbag:{e:'🎒',rs:88,inY:.72,clip:.42},
+};
+const SCENES=[
+  {o:'julia',name:'Julia',p:'on',r:'swing',rt:'the swing',pr:'She',v:'is'},
+  {o:'balls',name:'the soccer balls',p:'under',r:'monkeybars',rt:'the monkey bars',pr:'They',v:'are'},
+  {o:'seesaw',name:'the seesaw',p:'between',r:'slide',r2:'swing',rt:'the slide and the swing',pr:'It',v:'is'},
+  {o:'flowers',name:'the flowers',p:'in',r:'sandpit',rt:'the sandpit',pr:'They',v:'are'},
+  {o:'junglegym',name:'the jungle gym',p:'in front of',r:'trees',rt:'the trees',pr:'It',v:'is'},
+  {o:'trees',name:'the trees',p:'behind',r:'junglegym',rt:'the jungle gym',pr:'They',v:'are'},
+  {o:'hoop',name:'the hula hoop',p:'next to',r:'slide',rt:'the slide',pr:'It',v:'is'},
+  {o:'guitar',name:'the guitar',p:'in',r:'box',rt:'the box',pr:'It',v:'is'},
+  {o:'slippers',name:'the slippers',p:'under',r:'desk',rt:'the desk',pr:'They',v:'are'},
+  {o:'pillows',name:'the pillows',p:'on',r:'bed',rt:'the bed',pr:'They',v:'are'},
+  {o:'plant',name:'the plant',p:'next to',r:'bed',rt:'the bed',pr:'It',v:'is'},
+  {o:'lamp',name:'the lamp',p:'behind',r:'mirror',rt:'the mirror',pr:'It',v:'is'},
+  {o:'mirror',name:'the mirror',p:'between',r:'computer',r2:'book',rt:'the computer and the book',pr:'It',v:'is'},
+  {o:'cap',name:'my cap',p:'in',r:'schoolbag',rt:'your schoolbag',pr:'It',v:'is'},
+  {o:'bag',name:'my schoolbag',p:'on',r:'chair',rt:'the chair',pr:'It',v:'is'},
+  {o:'ball',name:'the ball',p:'under',r:'chair',rt:'the chair',pr:'It',v:'is'},
+  {o:'cat',name:'the cat',p:'under',r:'table',rt:'the table',pr:'It',v:'is'},
+  {o:'book',name:'the book',p:'on',r:'desk',rt:'the desk',pr:'It',v:'is'},
+];
+
+// Phonics Book 1 Units 10–12（長母音 a / e / i）
+const PH=[
+  {w:'whale',e:'🐋',zh:'鯨魚'},{w:'face',e:'😊',zh:'臉'},{w:'table',svg:'table',zh:'桌子'},{w:'race',e:'🏁',zh:'賽跑'},
+  {w:'gate',svg:'gate',zh:'大門'},{w:'plate',e:'🍽️',zh:'盤子'},{w:'lake',e:'🏞️',zh:'湖'},{w:'vase',e:'🏺',zh:'花瓶'},
+  {w:'wave',e:'🌊',zh:'海浪'},{w:'cage',svg:'cage',zh:'籠子'},{w:'name',e:'📛',zh:'名字'},{w:'sale',e:'🏷️',zh:'特價'},
+  {w:'game',e:'🎮',zh:'遊戲'},{w:'date',svg:'date',zh:'日期'},{w:'rake',svg:'rake',zh:'耙子'},{w:'page',e:'📄',zh:'書頁'},
+  {w:'cake',e:'🎂',zh:'蛋糕'},{w:'snake',e:'🐍',zh:'蛇'},{w:'cane',e:'🦯',zh:'拐杖'},{w:'cape',e:'🦸',zh:'披風'},
+  {w:'mane',e:'🦁',zh:'鬃毛'},{w:'tape',svg:'tape',zh:'膠帶'},{w:'ape',e:'🦍',zh:'猩猩'},
+  {w:'these',txt:'👉🍎🍎',zh:'這些'},{w:'gene',e:'🧬',zh:'基因'},{w:'eve',svg:'eve',zh:'前夕（平安夜）'},{w:'fever',e:'🤒',zh:'發燒'},
+  {w:'scene',e:'🎭',zh:'場景'},{w:'here',e:'📍',zh:'這裡'},{w:'meter',e:'📏',zh:'公尺'},{w:'Chinese',txt:'你好',zh:'中文'},
+  {w:'vine',e:'🌿',zh:'藤蔓'},{w:'nice',e:'👍',zh:'很棒'},{w:'dime',e:'🪙',zh:'一角硬幣'},{w:'fire',e:'🔥',zh:'火'},
+  {w:'ice',e:'🧊',zh:'冰'},{w:'dice',e:'🎲',zh:'骰子'},{w:'time',e:'⏳',zh:'時間'},{w:'kite',e:'🪁',zh:'風箏'},
+  {w:'hive',e:'🐝',zh:'蜂巢'},{w:'bike',e:'🚲',zh:'腳踏車'},{w:'ripe',e:'🍌',zh:'成熟的'},{w:'dive',e:'🤿',zh:'潛水'},
+  {w:'ride',e:'🏇',zh:'騎'},{w:'hike',e:'🥾',zh:'健行'},{w:'smile',e:'😀',zh:'微笑'},{w:'prize',e:'🏆',zh:'獎品'},
+  {w:'drive',e:'🚗',zh:'開車'},{w:'bride',e:'👰',zh:'新娘'},{w:'mice',e:'🐭',zh:'老鼠（很多隻）'},{w:'rice',e:'🍚',zh:'米飯'},
+  {w:'pine',e:'🌲',zh:'松樹'},{w:'five',txt:'5',zh:'五'},
+];
+// 圈選：看圖選字
+const PH_PAIR=[
+  [['can','cane'],'cane','🦯'],[['can','cane'],'can','🥫'],[['cap','cape'],'cape','🦸'],[['cap','cape'],'cap','🧢'],
+  [['man','mane'],'mane','🦁'],[['man','mane'],'man','👨'],[['tap','tape'],'tap','🚰'],[['hat','hate'],'hat','🎩'],
+  [['hat','hate'],'hate','😠'],[['met','meter'],'meter','📏'],[['kit','kite'],'kite','🪁'],[['pin','pine'],'pine','🌲'],
+  [['pin','pine'],'pin','📌'],[['rid','ride'],'ride','🏇'],[['hid','hide'],'hide','🙈'],[['rip','ripe'],'ripe','🍌'],
+  [['hide','hive'],'hive','🐝'],[['hike','like'],'hike','🥾'],[['kite','bite'],'kite','🪁'],[['bike','like'],'bike','🚲'],
+  [['lake','cake'],'lake','🏞️'],[['gate','game'],'game','🎮'],[['face','race'],'race','🏁'],[['dime','time'],'dime','🪙'],
+];
+// 圈選：聽音選字
+const PH_LISTEN=[['mad','made'],['pal','pale'],['rat','rate'],['met','meter'],['pet','Pete'],['bit','bite'],['fin','fine'],
+  ['hid','hide'],['kit','kite'],['rid','ride'],['mat','mate'],['hat','hate'],['tap','tape'],['cap','cape'],['pin','pine']];
+
+// 180 Days of Reading Grade 1 · Unit 1
+const PASSAGES=[
+  {title:'Important Teeth',src:'Unit 1 · Week 1 · Day 1',
+   text:'Foxes have sharp teeth. Their teeth are shaped to help them rip and tear their food. Their small back teeth help them chew bones.',
+   qs:[
+    ['Which word tells about foxes\' teeth?','sharp',['flat','square']],
+    ['What does a fox do with its back teeth?','chew bones',['chew trees','chew grass']],
+    ['What is the opposite of small?','big',['tiny','front']],
+    ['Foxes\' teeth help them ___ their food.','rip and tear',['wash and dry','cook and cut']],
+    ['Where are the small teeth?','in the back',['in the front','on the nose']],
+    ['What is this text mostly about?','foxes\' teeth',['foxes\' tails','foxes\' homes']],
+    ['Which word means almost the same as "rip"?','tear',['eat','sleep']],
+    ['Which word rhymes with "fox"?','box',['fish','fan']],
+   ]},
+  {title:'Growing Teeth',src:'Unit 1 · Week 1 · Day 2',
+   text:'A rabbit\'s teeth never stop growing. Their teeth wear down when they eat. This is different from children\'s teeth. Children have teeth that become loose and fall out. Then, they grow new teeth.',
+   qs:[
+    ['How are rabbits\' teeth different from your teeth?','They keep growing.',['They eat carrots.','They are blue.']],
+    ['How do rabbits\' teeth wear down?','They wear down when rabbits eat.',['They just keep growing.','They grow in crooked.']],
+    ['Which word rhymes with "eat"?','feet',['pear','time']],
+    ['What happens to children\'s teeth?','They become loose and fall out.',['They never stop growing.','They wear down when they eat.']],
+    ['What happens after children\'s teeth fall out?','They grow new teeth.',['They stop eating.','Nothing happens.']],
+    ['A rabbit\'s teeth never stop ___.','growing',['sleeping','jumping']],
+    ['What is the opposite of "stop"?','go',['end','sit']],
+    ['What is this text mostly about?','teeth that grow',['rabbit homes','carrots']],
+   ]},
+];
+
+// Kiwipedia Food Chapters 1–4
+const KP=[
+  ['I like my eggs scrambled.','scrambled'],['Mom likes her eggs medium-boiled.','medium-boiled'],
+  ['Toss the eggshells in the trash can.','eggshells'],['I like pancakes with maple syrup.','maple syrup'],
+  ['Can I have peanut butter on my toast?','peanut butter'],['I put cream cheese on my bagel.','cream cheese'],
+  ['I eat congee with pork floss.','pork floss'],['Could I please have the braised pork rice?','braised pork rice'],
+  ['I will take an orange juice, please!','orange juice'],['I eat dumplings with soy sauce.','soy sauce'],
+  ['I want ice cream on a waffle cone.','waffle cone'],['Shaved ice is my favorite dessert.','shaved ice'],
+  ['Pearl milk tea is very sweet.','pearl milk tea'],['I drink hot chocolate when I am cold.','hot chocolate'],
+  ['We must not eat too many potato chips.','potato chips'],['I want a hot dog with ketchup and mustard.','mustard'],
+  ['Can I have a pack of chicken nuggets?','chicken nuggets'],['Let\'s meet at the checkout counter.','checkout counter'],
+  ['Here, you take the shopping cart.','shopping cart'],['The cashier helps you check out.','cashier'],
+  ['Each seller has their own stall.','stall'],['Bring a reusable bag to the market.','reusable bag'],
+  ['They are sold out of minced pork, so I will buy minced beef.','minced beef'],['Lamb chops are on the shopping list.','lamb chops'],
+  ['Similar foods are in the same aisle.','aisle'],['I want a slice of pineapple cake.','pineapple cake'],
+];
+
+/* ═══════════════ 出題 ═══════════════ */
+let QID=0;
+const mk=o=>Object.assign({i:QID++},o);
+function blankSome(w){                       // 像練習卷：g _ i _ a r
+  const idx=[];for(let k=1;k<w.length;k++) if(/[a-z]/i.test(w[k])) idx.push(k);
+  const vow=idx.filter(k=>/[aeiou]/i.test(w[k])), con=idx.filter(k=>!/[aeiou]/i.test(w[k]));
+  const n=Math.max(1,Math.round(idx.length*.45));
+  const hide=new Set([...shuffle(vow),...shuffle(con)].slice(0,n));
+  return [...w].map((c,k)=>c===' '?'&nbsp;&nbsp;':hide.has(k)?'_':c).join(' ');
+}
+const blankVowels=w=>[...w].map(c=>/[aeiou]/i.test(c)?'_':c).join(' ');
+function scramble(w){let s;do{s=shuffle([...w.toLowerCase()])}while(s.join('')===w.toLowerCase());return s}
+
+function scene(sc){
+  const W=280,G=160;
+  const box=(k,size)=>{const it=IT[k],n=it.n||1;return {it,n,size,w:n===1?size:size*(1+(n-1)*.72)}};
+  const put=(b,x,y,extra='')=>{let inner='';for(let k=0;k<b.n;k++)inner+=`<span style="position:absolute;left:${k*b.size*.72}px;top:0">${pic(b.it,b.size)}</span>`;
+    return `<div class="it" style="left:${x}px;top:${y}px;width:${b.w}px;height:${b.size}px;${extra}">${inner}</div>`};
+  const R=box(sc.r,IT[sc.r].rs||84), O=box(sc.o,IT[sc.o].os||48);
+  const cx=b=>(W-b.w)/2; let h='';
+  if(sc.p==='on'){const ry=G-R.size;h=put(R,cx(R),ry)+put(O,cx(O),ry+(IT[sc.r].onY??.06)*R.size-O.size+4)}
+  else if(sc.p==='under'){const ry=G-R.size-4;const s=box(sc.o,Math.min(O.size,R.size*.42));h=put(R,cx(R),ry)+put(s,cx(s),G-s.size)}
+  else if(sc.p==='next to'){const tot=R.w+14+O.w,st=(W-tot)/2;h=put(R,st,G-R.size)+put(O,st+R.w+14,G-O.size)}
+  else if(sc.p==='behind'){const rx=cx(R),ry=G-R.size;h=put(O,rx+R.w*.35,ry-O.size*.42)+put(R,rx,ry)}
+  else if(sc.p==='in front of'){const ry=G-R.size-22;const o2=box(sc.o,O.size);h=put(R,cx(R),ry)+put(o2,cx(o2),G-o2.size+2)}
+  else if(sc.p==='in'){const it=IT[sc.r],rx=cx(R),ry=G-R.size;h=put(R,rx,ry)+put(O,cx(O),ry+(it.inY??.8)*R.size-O.size);
+    if(it.clip) h+=put(R,rx,ry,`clip-path:inset(${it.clip*100}% 0 0 0)`)}
+  else if(sc.p==='between'){const R2=box(sc.r2,IT[sc.r2].rs||84);h=put(R,12,G-R.size)+put(R2,W-12-R2.w,G-R2.size)+put(O,cx(O),G-O.size)}
+  return `<div class="scene">${h}</div>`;
+}
+
+function familyTree(){
+  const f=(n,me)=>`<div class="fam">${pic({e:PEOPLE[n]})}<b class="en">${n}</b>${me?'<i>(me)</i>':''}</div>`;
+  return `<div class="tree en">
+    <div class="couple">${f('Thomas')}<span class="heart">♥</span>${f('Lisa')}</div>
+    <div class="toprule"></div>
+    <div class="gen">
+      <div class="branch"><div class="couple">${f('Sally')}<span class="heart">♥</span>${f('Peter')}</div><div class="down"></div>
+        <div class="kids">${f('Kiwi',1)}${f('Julia')}${f('Chris')}</div></div>
+      <div class="branch"><div class="couple">${f('Leon')}<span class="heart">♥</span>${f('Alice')}</div><div class="down"></div>
+        <div class="kids">${f('Oliver')}${f('Amy')}</div></div>
+    </div>
+    <div class="zh" style="font-family:system-ui">Peter 和 Leon 是兄弟，都是 Thomas 和 Lisa 的兒子。</div>
+  </div>`;
+}
+
+const IN='{{IN}}', INW='{{INW}}';
+function choice(o){const opts=shuffle([o.ans,...o.wrong]);return mk(Object.assign({kind:'choice',opts,ans_i:opts.indexOf(o.ans),ansText:o.ans},o))}
+
+const GEN={
+  /* ── Go Kiwi 2A ── */
+  A1(){const a=[...pick(GK_HOME,3),...pick(GK_PHON,2)];
+    return a.map(it=>mk({kind:'text',pts:2,accept:[it.w],ansText:it.w,review:`${it.zh}`,
+      html:`${pic(it)}<div class="zh">${it.zh}</div><div class="pattern en">${blankSome(it.w)}</div>${IN}`}))},
+  A2(){const teens=pick([11,12,13,14,15,16,17,18,19,20],4), tens=pick([30,40,50,60,70,80,90,100],2);
+    return [...teens,...tens].map(n=>mk({kind:'text',pts:1,accept:[NUMW[n]],ansText:NUMW[n],review:String(n),
+      html:`<div class="bignum">${n}</div>${IN}`}))},
+  A3(){const one=pick(FAM.filter(f=>f[1]!=='cousin'),3), pl=pick(FAMP,1)[0];
+    const out=one.slice(0,2).map(([n,role,pr,alt])=>mk({kind:'text',pts:2,accept:[role,...alt],ansText:role,review:`Who is ${n}?`,
+      html:`<div class="qtext en">Who is ${n}?</div><div class="sent en">${pr} is Kiwi's ${IN}.</div>`}));
+    out.push(mk({kind:'text',pts:2,accept:[pl[1]],ansText:pl[1],review:`Who are ${pl[0]}?`,
+      html:`<div class="qtext en">Who are ${pl[0]}?</div><div class="sent en">They are Kiwi's ${IN}.</div>`}));
+    const [n,role]=one[2], others=pick(FAM.filter(f=>f[0]!==n).map(f=>f[0]),2);
+    out.push(choice({pts:2,ans:n,wrong:others,review:`Who is Kiwi's ${role}?`,html:`<div class="qtext en">Who is Kiwi's ${role}?</div>`}));
+    return out},
+  A4(){const sc=pick(SCENES,4);
+    return sc.map((s,k)=>{const q=`Where ${s.v} ${s.name}?`,full=`${s.pr} ${s.v} ${s.p} ${s.rt}.`;
+      return k<2
+        ? mk({kind:'text',pts:2,accept:[s.p],ansText:s.p,review:q,html:`${scene(s)}<div class="qtext en">${q}</div><div class="sent en">${s.pr} ${s.v} ${IN} ${s.rt}.</div>`})
+        : mk({kind:'text',pts:2,wide:1,accept:[full],ansText:full,review:q,html:`${scene(s)}<div class="qtext en">${q}</div>${INW}`})})},
+  A5(){
+    const roles=[['grandpa','He'],['grandma','She'],['father','He'],['mother','She'],['brother','He'],['sister','She'],['uncle','He'],['aunt','She']];
+    const T=[
+      ()=>{const [r,p]=pick(roles,1)[0];return {ans:p,wrong:[p==='He'?'She':'He'],s:`___ is my ${r}.`}},
+      ()=>{const [n,r,p]=pick(FAM,1)[0];return {ans:'Who',wrong:['What'],s:`A: ___ is ${n}?　B: ${p} is my ${r}.`}},
+      ()=>{const t=pick(['plates','cups','apples','slippers','pillows'],1)[0];return {ans:'What',wrong:['Who'],s:`A: ___ are those?　B: They are ${t}.`}},
+      ()=>({ans:'Who',wrong:['What'],s:'A: ___ are they?　B: They are my cousins.'}),
+      ()=>({ans:'is',wrong:['are'],s:'A: Who ___ that man?　B: He is my dad.'}),
+      ()=>{const [t,v]=pick([['the plant','is'],['the slippers','are'],['the lamp','is'],['the pillows','are'],['the guitar','is'],['the soccer balls','are']],1)[0];return {ans:v,wrong:[v==='is'?'are':'is'],s:`A: Where ___ ${t}?`}},
+      ()=>({ans:'Where',wrong:['What'],s:'A: ___ is the plant?　B: It\'s next to the bed.'}),
+      ()=>{const [t,e]=pick([['pans','🍳'],['foxes','🦊'],['cakes','🎂'],['cans','🥫'],['witches','🧙']],1)[0];const n=2+ri(7);return {ans:String(10+n),wrong:[String(10+n+(ri(2)?1:-1))],s:`10 ${t} + ${e.repeat(n)} = ___ ${t}`}},
+      ()=>({ans:'between',wrong:['in'],s:'The seesaw is ___ the slide and the swing.'}),
+      ()=>({ans:'under',wrong:['on'],s:'I can\'t see my cat. It is ___ the sofa.'}),
+      ()=>({ans:'in',wrong:['over'],s:'The flowers are ___ the sandpit.'}),
+      ()=>({ans:'behind',wrong:['between'],s:'The mirror is in front of the lamp. The lamp is ___ the mirror.'}),
+      ()=>({ans:'It',wrong:['They'],s:'A: Where is the ball?　B: ___ is under the chair.'}),
+      ()=>({ans:'They',wrong:['It'],s:'A: Where are the soccer balls?　B: ___ are under the monkey bars.'}),
+      ()=>({ans:'They',wrong:['She'],s:'A: Who are Oliver and Amy?　B: ___ are my cousins.'}),
+      ()=>({ans:'an',wrong:['a'],s:'This is ___ apple.'}),
+      ()=>({ans:'are',wrong:['is'],s:'These ___ cups.'}),
+    ];
+    return pick(T,8).map(f=>{const o=f();return choice({pts:1,ans:o.ans,wrong:o.wrong,review:o.s,html:`<div class="sent en">${esc(o.s)}</div>`})})},
+
+  /* ── Phonics ── */
+  B1(){const a=pick(PH_PAIR,4).map(([opts,ans,e])=>choice({pts:1,ans,wrong:opts.filter(x=>x!==ans),review:`圖：${e}`,html:pic({e})}));
+    const b=pick(PH_LISTEN,3).map(pair=>{const ans=pair[ri(2)];return choice({pts:1,ans,wrong:pair.filter(x=>x!==ans),say:ans,review:`聽：${ans}`,
+      html:`<div class="zh" style="font-size:14px">按 🔊 聽，選出聽到的字<span class="print-only">（請家長念）</span></div>`})});
+    return [...a,...b]},
+  B2(){B_used=pick(PH.filter(p=>p.w.length>=4&&p.w.length<=6),9);
+    return B_used.slice(0,4).map(it=>mk({kind:'text',pts:2,accept:[it.w],ansText:it.w,review:it.zh,
+      html:`${pic(it)}<div class="zh">${it.zh}</div><div class="tiles en">${scramble(it.w).map(c=>`<span class="tile">${c}</span>`).join('')}</div>${IN}`}))},
+  B3(){const pool=B_used.slice(4);
+    return pool.slice(0,5).map(it=>mk({kind:'text',pts:2,accept:[it.w],ansText:it.w,review:it.zh,
+      html:`${pic(it)}<div class="zh">${it.zh}</div><div class="pattern en">${blankVowels(it.w)}</div>${IN}`}))},
+
+  /* ── Reading ── */
+  RD(){const per=PASSAGES.length>=3?3:5, pts=25/(per*PASSAGES.length);
+    return PASSAGES.flatMap((p,k)=>pick(p.qs,per).map(([q,ans,wrong])=>choice({pts,ans,wrong,review:q,passage:k,html:`<div class="qtext en">${esc(q)}</div>`})))},
+
+  /* ── Kiwipedia ── */
+  KP(){const chosen=pick(KP,8), use=chosen.slice(0,5);
+    KP_bank=shuffle(chosen.map(c=>c[1]));
+    return use.map(([s,w])=>mk({kind:'text',pts:2,accept:[w],ansText:w,say:s,review:s,
+      html:`<div class="sent en">${esc(s).replace(esc(w),IN)}</div>`}))},
+};
+let B_used=[], KP_bank=[];
+
+const SECS=[
+  {id:'gk',title:'Go Kiwi 2A',pts:40,parts:[
+    {id:'A1',en:'A. Look at the pictures. Spell the words.',zh:'看圖，把整個單字寫出來（灰色是提示）。',g:'A1'},
+    {id:'A2',en:'B. Write the numbers in words.',zh:'把數字寫成英文。',g:'A2'},
+    {id:'A3',en:'C. Look at Kiwi\'s family tree. Answer the questions.',zh:'看 Kiwi 的家族樹回答（p.10）。',g:'A3',layout:'list',intro:familyTree},
+    {id:'A4',en:'D. Look at the pictures. Answer the questions.',zh:'看圖回答 Where 的問題。前兩題填介係詞，後兩題寫完整句子。',g:'A4',layout:'list'},
+    {id:'A5',en:'E. Choose the correct answer.',zh:'文法選擇（像課本 p.28）。',g:'A5',layout:'list'},
+  ]},
+  {id:'ph',title:'Phonics Book 1',pts:25,parts:[
+    {id:'B1',en:'F. Circle the word that matches the picture / that you hear.',zh:'看圖或聽音，選出正確的字。',g:'B1'},
+    {id:'B2',en:'G. Unscramble the letters. Write the word.',zh:'把字母重新排好，寫出單字。',g:'B2'},
+    {id:'B3',en:'H. Write the missing vowels. Write the whole word.',zh:'補上母音，寫出整個單字。',g:'B3'},
+  ]},
+  {id:'rd',title:'Reading',pts:25,parts:PASSAGES.map((p,k)=>({id:'R'+k,en:`${String.fromCharCode(73+k)}. Read the text. Answer the questions.`,zh:'讀文章，選出正確答案。',g:'RD',passage:k,layout:'list',
+    intro:()=>`<div class="passage en"><h4>${p.title}</h4>${esc(p.text)}<div class="src">180 Days of Reading · ${p.src}</div></div>`}))},
+  {id:'kp',title:'Kiwipedia: Food',pts:10,parts:[
+    {id:'K1',en:'Listen to the sentences. Write the missing words.',zh:'按 🔊 聽句子，從 Word Bank 選字寫進空格（列印版請家長念句子）。',g:'KP',layout:'list',
+     intro:()=>`<div class="bank en"><b style="background:none;border:0;padding:3px 0">Word Bank：</b>${KP_bank.map(w=>`<span>${w}</span>`).join('')}</div>`},
+  ]},
+];
+
+/* ═══════════════ 狀態與流程 ═══════════════ */
+let state={seed:0,secs:[],qs:[],done:false,t0:0};
+function newSeed(){state.seed=1000+Math.floor(Math.random()*9000);['#seedLbl','#seedLbl2','#seedLbl3'].forEach(s=>$(s).textContent='#'+state.seed)}
+function build(){
+  rnd=mulberry32(state.seed);QID=0;
+  const qs=[];
+  for(const sec of SECS){if(!state.secs.includes(sec.id))continue;
+    const cache={};
+    for(const part of sec.parts){
+      if(!cache[part.g]) cache[part.g]=GEN[part.g]();
+      let list=cache[part.g];
+      if(part.passage!==undefined) list=list.filter(q=>q.passage===part.passage);
+      list.forEach(q=>{q.sec=sec.id;q.part=part.id});qs.push(...list);
+    }
+  }
+  state.qs=qs;
+}
+function render(only){
+  let n=0,h='';
+  for(const sec of SECS){if(!state.secs.includes(sec.id))continue;
+    let sh='';
+    for(const part of sec.parts){
+      const qs=state.qs.filter(q=>q.part===part.id&&(!only||only.has(q.i)));if(!qs.length)continue;
+      sh+=`<div class="part"><h3 class="en">${part.en}</h3><p class="zh-ins">${part.zh}</p>${part.intro?part.intro():''}<div class="${part.layout||'grid'}">`;
+      for(const q of qs){n++;q.n=n;sh+=qHTML(q,n)}
+      sh+='</div></div>';
+    }
+    if(sh) h+=`<section class="sec"><h2 class="en">${sec.title}<span>${sec.pts} 分</span></h2>${sh}</section>`;
+  }
+  $('#paper').innerHTML=h;
+  $('#fullLbl').textContent=state.secs.reduce((s,id)=>s+SECS.find(x=>x.id===id).pts,0);
+  renderKey();
+}
+function qHTML(q,n){
+  const id='q'+q.i;
+  const inp=w=>`<input class="ans${w?' wide':''}" id="${id}" data-i="${q.i}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next">`;
+  let body=q.html;
+  if(q.kind==='text') body=body.includes(INW)?body.replace(INW,inp(1)):body.includes(IN)?body.replace(IN,inp()):body+inp();
+  else body+=`<div class="opts en">${q.opts.map((o,k)=>`<label class="opt" data-k="${k}"><input type="radio" name="${id}" value="${k}"><span>${'ABC'[k]}. ${esc(o)}</span></label>`).join('')}</div>`;
+  const say=q.say?`<button type="button" class="say" data-say="${esc(q.say)}" aria-label="播放">🔊</button>`:'';
+  return `<div class="q${q.say?' has-say':''}" data-i="${q.i}">${say}<div class="qn">${n}<small>${fmtPts(q.pts)}分</small></div><div class="qb">${body}</div><div class="fb"></div></div>`;
+}
+function renderKey(){
+  const items=state.qs.map(q=>`<li><b>${q.n}.</b> ${esc(q.ansText)}${q.say&&q.sec==='ph'?'　<span style="color:#888">（念：'+esc(q.say)+'）</span>':''}</li>`).join('');
+  const kp=state.qs.filter(q=>q.sec==='kp');
+  $('#key').innerHTML=`<h2>答案卷　卷號 #${state.seed}</h2><ol style="list-style:none;padding-left:0">${items}</ol>
+    ${kp.length?`<div class="script"><b>Kiwipedia 聽力稿（家長念，每句念兩次）：</b><ol>${kp.map(q=>`<li>${esc(q.say)}</li>`).join('')}</ol></div>`:''}`;
+}
+
+/* 念出來 */
+let voice=null;
+function pickVoice(){const vs=speechSynthesis.getVoices();voice=vs.find(v=>/en-US/i.test(v.lang)&&/Samantha|Google US|Aria|Jenny/i.test(v.name))||vs.find(v=>/en-US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+let lastSay='',sayCount=0;
+function speak(t){
+  if(!('speechSynthesis' in window))return;
+  sayCount=(t===lastSay)?sayCount+1:0;lastSay=t;
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;
+  u.rate=sayCount%2?0.4:0.65;speechSynthesis.speak(u);   // 第二次按會念慢一點
+}
+
+/* 對答案 */
+function grade(){
+  const tot={},got={},wrong=[];
+  for(const q of state.qs){
+    const box=document.querySelector(`.q[data-i="${q.i}"]`);if(!box)continue;
+    let ok,yours='';
+    if(q.kind==='text'){const el=box.querySelector('input.ans');yours=el.value;ok=q.accept.some(a=>norm(a)===norm(yours));el.classList.toggle('ok',ok);el.classList.toggle('bad',!ok)}
+    else{const c=box.querySelector('input[type=radio]:checked');const v=c?+c.value:-1;ok=v===q.ans_i;yours=c?q.opts[v]:'';
+      box.querySelectorAll('.opt').forEach(o=>{const k=+o.dataset.k;o.classList.toggle('ok',k===q.ans_i);o.classList.toggle('bad',k===v&&!ok)})}
+    const fb=box.querySelector('.fb');fb.className='fb '+(ok?'ok':'bad');fb.textContent=ok?'✓ 答對':`✗ 正確答案：${q.ansText}`;
+    tot[q.sec]=(tot[q.sec]||0)+q.pts;if(ok)got[q.sec]=(got[q.sec]||0)+q.pts;else wrong.push({q,yours});
+  }
+  const T=Object.values(tot).reduce((a,b)=>a+b,0),Gt=Object.values(got).reduce((a,b)=>a+b,0);
+  state.wrong=new Set(wrong.map(w=>w.q.i));
+  $('#result').innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-end">
+      <div><div class="meta">得分</div><div class="score">${fmtPts(Math.round(Gt*10)/10)}<span style="font-size:20px;color:var(--muted)"> / ${fmtPts(T)}</span></div></div>
+      <div class="meta">用時 ${fmtTime((Date.now()-state.t0)/1000)}</div></div>
+    <div class="sc-grid">${SECS.filter(s=>tot[s.id]).map(s=>`<div class="sc"><div class="meta">${s.title}</div><b>${fmtPts(Math.round((got[s.id]||0)*10)/10)}</b> / ${fmtPts(tot[s.id])}</div>`).join('')}</div>
+    ${wrong.length?`<div style="margin-top:14px;font-weight:700">要再練的（${wrong.length} 題）</div><ul class="wrong">${wrong.map(({q,yours})=>`<li><b>第 ${q.n} 題</b>　${esc(q.review)}　→　<span style="color:var(--accent);font-weight:700">${esc(q.ansText)}</span>${yours?`　<span class="meta">（寫了：${esc(yours)}）</span>`:''}</li>`).join('')}</ul>`:'<div style="margin-top:12px;font-weight:700;color:var(--accent)">全部答對，太厲害了！🎉</div>'}`;
+  $('#result').classList.remove('hide');$('#actions').classList.add('hide');$('#after').classList.remove('hide');
+  $('#redo').classList.toggle('hide',!wrong.length);
+  state.done=true;window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* 計時 */
+const fmtTime=s=>{s=Math.max(0,Math.floor(s));return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`};
+setInterval(()=>{if($('#test').classList.contains('hide')||state.done)return;const left=40*60-(Date.now()-state.t0)/1000;
+  const el=$('#timer');el.textContent=left>0?fmtTime(left):'時間到';el.classList.toggle('over',left<=0)},500);
+
+/* 按鈕 */
+function chosen(){return [...document.querySelectorAll('#pick input:checked')].map(i=>i.value)}
+function startTest(){
+  state.secs=chosen();if(!state.secs.length){alertBox();return}
+  build();render();state.done=false;state.t0=Date.now();
+  $('#home').classList.add('hide');$('#test').classList.remove('hide');$('#result').classList.add('hide');
+  $('#actions').classList.remove('hide');$('#after').classList.add('hide');window.scrollTo(0,0);
+}
+function alertBox(){const m=$('#warn');m.textContent='至少要選一個部分喔。'}
+$('#start').onclick=startTest;
+$('#print').onclick=()=>{startTest();setTimeout(()=>window.print(),300)};
+$('#print2').onclick=()=>{document.querySelectorAll('input.ans').forEach(i=>{i.value='';i.className=i.className.replace(/ ?(ok|bad)/g,'')});
+  document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);document.querySelectorAll('.opt').forEach(o=>o.classList.remove('ok','bad'));
+  document.querySelectorAll('.fb').forEach(f=>{f.textContent='';f.className='fb'});setTimeout(()=>window.print(),100)};
+$('#newSeed').onclick=e=>{e.preventDefault();newSeed()};
+$('#home2').onclick=()=>{$('#test').classList.add('hide');$('#home').classList.remove('hide');window.speechSynthesis&&speechSynthesis.cancel()};
+$('#submit').onclick=grade;
+$('#again').onclick=()=>{newSeed();startTest()};
+$('#redo').onclick=()=>{render(state.wrong);state.qs.forEach(q=>{if(!state.wrong.has(q.i))q.n=undefined});
+  state.done=false;$('#result').classList.add('hide');$('#actions').classList.remove('hide');$('#after').classList.add('hide');window.scrollTo(0,0)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input.ans')){e.preventDefault();
+  const all=[...document.querySelectorAll('input.ans')];const k=all.indexOf(e.target);if(all[k+1])all[k+1].focus();else e.target.blur()}});
+newSeed();
+if(location.hash.startsWith('#test')){const m=location.hash.split('=')[1];
+  if(m) document.querySelectorAll('#pick input').forEach(i=>i.checked=m.split(',').includes(i.value));startTest()}
+</script>
+</body>
+</html>
