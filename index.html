@@ -179,7 +179,7 @@ input.ans.bad{border-bottom-color:var(--bad);background:var(--bad-soft)}
       <b style="color:var(--ink)">考試範圍</b><br>
       Go Kiwi 2A Unit 1–2（家人、數字 11–20 / 30–100、家用品、遊具、Where 問答與介係詞、He / She / It / They）<br>
       Phonics Book 1 Unit 10–12（長母音 a、e、i）<br>
-      180 Days of Reading Unit 1 Week 1–2（目前收錄 2 篇）<br>
+      180 Days of Reading Unit 1 Week 1–2（目前收錄 6 篇，每份抽 3 篇）<br>
       Kiwipedia Food Chapter 1–4（聽句子，從 word bank 選字寫上）
     </div>
   </div>
@@ -368,6 +368,50 @@ const PASSAGES=[
     ['What is the opposite of "stop"?','go',['end','sit']],
     ['What is this text mostly about?','teeth that grow',['rabbit homes','carrots']],
    ]},
+  {title:'Chewing',src:'Unit 1 · Week 1 · Day 3',
+   text:'Cows do not eat meat. They eat grass. They do not need sharp teeth to rip and tear their food. So, most cows have flat teeth to help them chew.',
+   qs:[
+    ['Why are cows\' teeth not sharp?','They do not need to tear meat.',['They chew bones and grass.','They wear them down by chewing grass.']],
+    ['Which word has the same vowel sound as "feet"?','meat',['are','tear']],
+    ['What do cows eat?','grass',['meat','bones']],
+    ['What kind of teeth do most cows have?','flat teeth',['sharp teeth','no teeth']],
+    ['Cows\' flat teeth help them ___.','chew',['run','swim']],
+    ['What is this text mostly about?','cows\' teeth',['cows\' milk','cows\' homes']],
+    ['Which word tells about cows\' teeth?','flat',['sharp','pointed']],
+   ]},
+  {title:'Dinosaur Teeth',src:'Unit 1 · Week 1 · Day 4–5',
+   text:'Dinosaurs had different kinds of teeth. Some of them had teeth shaped like spoons. The diplodocus (dih-PLOD-uh-kuhs) scooped leaves from trees. But it did not chew the leaves. It swallowed them. Then, its guts did all the work. Some dinosaurs had pointed teeth. Some had no teeth at all!',
+   qs:[
+    ['What is the main idea?','You can learn about dinosaurs from looking at their teeth.',['Dinosaurs eat grass and leaves.','You should take care of your teeth.']],
+    ['What did dinosaurs with sharp teeth likely eat?','meat and other dinosaurs',['soft food like fruit','trees and bushes']],
+    ['Which dinosaur did not chew?','diplodocus',['T-rex','all dinosaurs']],
+    ['Some dinosaurs had teeth shaped like ___.','spoons',['forks','cups']],
+    ['What did the diplodocus do with the leaves?','It swallowed them.',['It chewed them.','It gave them away.']],
+    ['What did the diplodocus scoop from trees?','leaves',['berries','bones']],
+    ['Some dinosaurs had ___ teeth at all!','no',['big','blue']],
+   ]},
+  {title:'The Dinosaur Tooth Fairy',src:'Unit 1 · Week 2 · Day 1',
+   text:'Most people have heard of the tooth fairy. But few people know about me. I\'m the tooth fairy for dinosaurs! At night, the dinosaurs leave teeth under their nests. I sneak into their caves quietly. I take the teeth and leave them berries. They are so happy when they wake up!',
+   qs:[
+    ['Why are the dinosaurs happy when they wake up?','The tooth fairy leaves them berries.',['The tooth fairy gives them teeth.','The tooth fairy leaves them money.']],
+    ['Who is telling the story?','the dinosaur tooth fairy',['a dinosaur who lost its tooth','a dentist']],
+    ['Which word means more than one tooth?','teeth',['teeths','tooths']],
+    ['Where do the dinosaurs leave their teeth?','under their nests',['in the trees','in the water']],
+    ['When does the tooth fairy come?','at night',['in the morning','at lunch']],
+    ['How does the tooth fairy go into the caves?','quietly',['loudly','with a dentist']],
+    ['What does the tooth fairy leave for the dinosaurs?','berries',['money','leaves']],
+   ]},
+  {title:'The Dinosaur Dentist',src:'Unit 1 · Week 2 · Day 2',
+   text:'I work as a tooth fairy. I see all kinds of teeth. Some teeth are big, and some teeth are small. Some teeth are sharp, and some teeth are dull. I bring everything to the dinosaur dentist. He keeps some of the teeth that are healthy. He gives them to the dinosaurs who need them.',
+   qs:[
+    ['Which sentence summarizes the text?','It explains what the tooth fairy and dentist do with the teeth.',['It explains how the tooth fairy got their job.','It explains why the dinosaurs lose their teeth.']],
+    ['What kind of teeth does the dinosaur dentist keep?','the ones that are healthy',['all of the sharp ones','the ones in the bag']],
+    ['Which two words have the same vowel sound?','teeth and need',['put and dull','night and gives']],
+    ['Who is telling this text?','the tooth fairy',['the dentist','a dinosaur']],
+    ['Who does the dentist give the teeth to?','dinosaurs who need them',['the tooth fairy','children']],
+    ['Which word is the opposite of "sharp"?','dull',['big','healthy']],
+    ['Some teeth are big, and some teeth are ___.','small',['green','happy']],
+   ]},
 ];
 
 // Kiwipedia Food Chapters 1–4
@@ -493,8 +537,8 @@ const GEN={
       html:`${pic(it)}<div class="zh">${it.zh}</div><div class="pattern en">${blankVowels(it.w)}</div>${IN}`}))},
 
   /* ── Reading ── */
-  RD(){const per=PASSAGES.length>=3?3:5, pts=25/(per*PASSAGES.length);
-    return PASSAGES.flatMap((p,k)=>pick(p.qs,per).map(([q,ans,wrong])=>choice({pts,ans,wrong,review:q,passage:k,html:`<div class="qtext en">${esc(q)}</div>`})))},
+  RD(){const ps=pick(PASSAGES.map((p,k)=>k),3).sort((a,b)=>a-b), counts=shuffle([4,3,3]), pts=2.5;   // 每份抽 3 篇，共 10 題
+    return ps.flatMap((k,j)=>{const p=PASSAGES[k];return pick(p.qs,counts[j]).map(([q,ans,wrong])=>choice({pts,ans,wrong,review:q,passage:k,html:`<div class="qtext en">${esc(q)}</div>`}))})},
 
   /* ── Kiwipedia ── */
   KP(){const chosen=pick(KP,8), use=chosen.slice(0,5);
@@ -517,7 +561,7 @@ const SECS=[
     {id:'B2',en:'G. Unscramble the letters. Write the word.',zh:'把字母重新排好，寫出單字。',g:'B2'},
     {id:'B3',en:'H. Write the missing vowels. Write the whole word.',zh:'補上母音，寫出整個單字。',g:'B3'},
   ]},
-  {id:'rd',title:'Reading',pts:25,parts:PASSAGES.map((p,k)=>({id:'R'+k,en:`${String.fromCharCode(73+k)}. Read the text. Answer the questions.`,zh:'讀文章，選出正確答案。',g:'RD',passage:k,layout:'list',
+  {id:'rd',title:'Reading',pts:25,parts:PASSAGES.map((p,k)=>({id:'R'+k,en:`Read “${p.title}.” Answer the questions.`,zh:'讀文章，選出正確答案。',g:'RD',passage:k,layout:'list',
     intro:()=>`<div class="passage en"><h4>${p.title}</h4>${esc(p.text)}<div class="src">180 Days of Reading · ${p.src}</div></div>`}))},
   {id:'kp',title:'Kiwipedia: Food',pts:10,parts:[
     {id:'K1',en:'Listen to the sentences. Write the missing words.',zh:'按 🔊 聽句子，從 Word Bank 選字寫進空格（列印版請家長念句子）。',g:'KP',layout:'list',
